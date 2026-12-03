@@ -1,4 +1,5 @@
-import { Text, StyleSheet, StatusBar, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+import Text from "./Text";
 
 const styles = StyleSheet.create({
   item: {
