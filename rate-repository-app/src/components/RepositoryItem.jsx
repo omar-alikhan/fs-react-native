@@ -1,14 +1,47 @@
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View, Image } from "react-native";
 import Text from "./Text";
+import theme from "../theme";
 
 const styles = StyleSheet.create({
-  item: {
-    backgroundColor: "#e3e0ff",
-    padding: 10,
-    marginVertical: 2,
-    fontSize: 18,
+  container: {
+    height: 160,
+    flexDirection: "column",
+    justifyContent: "space-around",
+  },
+  avatar: {
+    width: 50,
+    height: 50,
+    alignSelf: "center",
+    marginTop: -15,
+  },
+  fullName: {
+    fontWeight: "bold",
+    fontSize: theme.fontSizes.subheading,
+    marginBottom: 5,
+  },
+  description: {
+    fontSize: theme.fontSizes.body,
+    color: theme.colors.textSecondary,
+    marginBottom: 5,
+  },
+  language: {
+    backgroundColor: theme.colors.primary,
+    fontSize: theme.fontSizes.body,
+    color: "white",
+    padding: 5,
+    borderRadius: 4,
+    alignSelf: "flex-start",
+  },
+  statValue: {
+    alignSelf: "center",
+    fontWeight: theme.fontWeights.bold,
+  },
+  statText: {
+    alignSelf: "center",
+    color: theme.colors.textSecondary,
   },
 });
+
 const RepositoryItem = ({
   fullName,
   description,
@@ -19,15 +52,68 @@ const RepositoryItem = ({
   reviewCount,
   ownerAvatarUrl,
 }) => {
+  const formatValue = value => {
+    return value >= 1000 ? `${(value / 1000).toFixed(1)}k` : value;
+  };
+
   return (
-    <View style={styles.item}>
-      <Text>Full name: {fullName}</Text>
-      <Text>Description: {description}</Text>
-      <Text>Language: {language}</Text>
-      <Text>Stars: {stargazersCount}</Text>
-      <Text>Forks: {forksCount}</Text>
-      <Text>Reviews: {reviewCount}</Text>
-      <Text>Rating: {ratingAverage}</Text>
+    <View style={styles.container}>
+      <View
+        style={{
+          flexDirection: "row",
+          flex: 2,
+        }}
+      >
+        <View
+          style={{
+            flex: 1,
+
+            justifyContent: "center",
+          }}
+        >
+          <Image
+            style={styles.avatar}
+            source={{
+              uri: ownerAvatarUrl,
+            }}
+          />
+        </View>
+        <View
+          style={{
+            flex: 4,
+            justifyContent: "center",
+          }}
+        >
+          <Text style={styles.fullName}>{fullName}</Text>
+          <Text style={styles.description}>{description}</Text>
+          <Text style={styles.language}>{language}</Text>
+        </View>
+      </View>
+      <View
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "space-evenly",
+          flex: 1,
+        }}
+      >
+        <View>
+          <Text style={styles.statValue}>{formatValue(stargazersCount)}</Text>
+          <Text style={styles.statText}>Stars</Text>
+        </View>
+        <View>
+          <Text style={styles.statValue}>{formatValue(forksCount)}</Text>
+          <Text style={styles.statText}>Forks</Text>
+        </View>
+        <View>
+          <Text style={styles.statValue}>{formatValue(reviewCount)}</Text>
+          <Text style={styles.statText}>Reviews</Text>
+        </View>
+        <View>
+          <Text style={styles.statValue}>{formatValue(ratingAverage)}</Text>
+          <Text style={styles.statText}>Rating</Text>
+        </View>
+      </View>
     </View>
   );
 };
