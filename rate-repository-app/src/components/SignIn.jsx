@@ -57,6 +57,7 @@ const SignIn = ({ onSubmit }) => {
       <TextInput
         style={[
           styles.input,
+          theme.fonts.main,
           formik.touched.username &&
             formik.errors.username &&
             styles.inputError,
@@ -72,6 +73,7 @@ const SignIn = ({ onSubmit }) => {
       <TextInput
         style={[
           styles.input,
+          theme.fonts.main,
           formik.touched.username &&
             formik.errors.username &&
             styles.inputError,
