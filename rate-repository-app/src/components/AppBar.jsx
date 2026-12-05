@@ -17,7 +17,8 @@ const styles = StyleSheet.create({
 const AppBar = () => {
   return (
     <View style={styles.container}>
-      <AppBarTab>Repositories</AppBarTab>
+      <AppBarTab linkTo="/">Repositories</AppBarTab>
+      <AppBarTab linkTo="/signin">Sign In</AppBarTab>
     </View>
   );
 };
