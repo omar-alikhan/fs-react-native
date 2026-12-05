@@ -4,9 +4,11 @@ import { Link } from "react-router-native";
 
 const styles = StyleSheet.create({
   tab: {
-    flexGrow: 1,
+    flexShrink: 0,
     alignItems: "center",
     justifyContent: "center",
+    paddingHorizontal: 8,
+    paddingVertical: 12,
   },
 });
 
