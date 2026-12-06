@@ -4,8 +4,8 @@ import { Platform } from "react-native";
 
 const httpLink = new HttpLink({
   uri: Platform.select({
-    android: "http://192.168.1.104:4000/graphql",
-    web: "http://localhost:4000/graphql",
+    android: process.env.EXPO_PUBLIC_APOLLO_ANDROID_URI,
+    web: process.env.EXPO_PUBLIC_APOLLO_WEB_URI,
   }),
 });
 

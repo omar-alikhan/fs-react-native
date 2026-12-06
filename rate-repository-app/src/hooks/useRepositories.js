@@ -1,5 +1,3 @@
-import { useState, useEffect } from "react";
-import { Platform } from "react-native";
 import { useQuery } from "@apollo/client/react";
 import { GET_REPOSITORIES } from "../graphql/queries";
 
