@@ -1,30 +1,16 @@
 import { useState, useEffect } from "react";
 import { Platform } from "react-native";
+import { useQuery } from "@apollo/client/react";
+import { GET_REPOSITORIES } from "../graphql/queries";
 
 const useRepositories = () => {
-  const [repositories, setRepositories] = useState();
-  const [loading, setLoading] = useState(false);
+  const { data, error, loading } = useQuery(GET_REPOSITORIES, {
+    fetchPolicy: "cache-and-network",
+  });
 
-  const fetchRepositories = async () => {
-    setLoading(true);
+  const repositories = data?.repositories;
 
-    const url = Platform.select({
-      android: "http://192.168.1.104:5000/api/repositories",
-      web: "http://localhost:5000/api/repositories",
-    });
-
-    const response = await fetch(url);
-    const json = await response.json();
-
-    setLoading(false);
-    setRepositories(json);
-  };
-
-  useEffect(() => {
-    fetchRepositories();
-  }, []);
-
-  return { repositories, loading, refetch: fetchRepositories };
+  return { repositories, loading, error };
 };
 
 export default useRepositories;
