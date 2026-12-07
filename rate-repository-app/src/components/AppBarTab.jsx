@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
 });
 
 const AppBarTab = ({ children, onPress, linkTo }) => (
-  <Link to={linkTo} style={styles.tab}>
+  <Link to={linkTo} style={styles.tab} onPress={onPress}>
     <Text fontWeight="bold" fontSize="subheading" color="white">
       {children}
     </Text>
