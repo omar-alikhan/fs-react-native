@@ -14,9 +14,9 @@ const theme = {
   },
   fonts: {
     main: Platform.select({
-      android: "Roboto",
-      ios: "Arial",
-      default: "System",
+      android: { fontFamily: "Roboto" },
+      ios: { fontFamily: "Arial" },
+      default: { fontFamily: "System" },
     }),
   },
   fontWeights: {

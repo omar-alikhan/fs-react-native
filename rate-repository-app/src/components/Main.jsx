@@ -11,16 +11,12 @@ const styles = StyleSheet.create({
 });
 
 const Main = () => {
-  const handleSignIn = ({ username, password }) => {
-    console.log(username, password);
-    console.log("what?");
-  };
   return (
     <View style={styles.container}>
       <AppBar></AppBar>
       <Routes>
         <Route path="/" element={<RepositoryList />} />
-        <Route path="/signin" element={<SignIn onSubmit={handleSignIn} />} />
+        <Route path="/signin" element={<SignIn />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
     </View>

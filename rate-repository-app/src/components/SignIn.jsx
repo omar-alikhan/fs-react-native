@@ -3,6 +3,7 @@ import Text from "./Text";
 import { useFormik } from "formik";
 import theme from "../theme";
 import * as yup from "yup";
+import useSignIn from "../hooks/useSignIn";
 
 const initialValues = {
   username: "",
@@ -46,7 +47,18 @@ const styles = StyleSheet.create({
   },
 });
 
-const SignIn = ({ onSubmit }) => {
+const SignIn = () => {
+  const [signIn, { error, loading }] = useSignIn();
+
+  const onSubmit = async ({ username, password }) => {
+    try {
+      const userToken = await signIn({ username, password });
+      console.log(userToken);
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
   const formik = useFormik({
     initialValues,
     validationSchema,
@@ -54,6 +66,7 @@ const SignIn = ({ onSubmit }) => {
   });
   return (
     <View style={styles.container}>
+      {error && <Text style={styles.errorText}>{error.message}</Text>}
       <TextInput
         style={[
           styles.input,
@@ -87,8 +100,14 @@ const SignIn = ({ onSubmit }) => {
       {formik.touched.password && formik.errors.password && (
         <Text style={styles.errorText}>{formik.errors.password}</Text>
       )}
-      <Pressable style={styles.button} onPress={formik.handleSubmit}>
-        <Text style={styles.buttonText}>Sign in</Text>
+      <Pressable
+        style={styles.button}
+        onPress={formik.handleSubmit}
+        disabled={loading}
+      >
+        <Text style={styles.buttonText}>
+          {loading ? "Signing in..." : "Sign in"}
+        </Text>
       </Pressable>
     </View>
   );
