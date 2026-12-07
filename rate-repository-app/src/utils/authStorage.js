@@ -6,7 +6,8 @@ class AuthStorage {
   }
 
   async getAccessToken() {
-    await AsyncStorage.getItem(`${this.namespace}:login-token`);
+    const token = await AsyncStorage.getItem(`${this.namespace}:login-token`);
+    return token ? JSON.parse(token) : null;
   }
 
   async setAccessToken(accessToken) {

@@ -4,6 +4,7 @@ import { useFormik } from "formik";
 import theme from "../theme";
 import * as yup from "yup";
 import useSignIn from "../hooks/useSignIn";
+import { useNavigate } from "react-router-native";
 
 const initialValues = {
   username: "",
@@ -49,11 +50,12 @@ const styles = StyleSheet.create({
 
 const SignIn = () => {
   const [signIn, { error, loading }] = useSignIn();
+  const navigate = useNavigate();
 
   const onSubmit = async ({ username, password }) => {
     try {
-      const userToken = await signIn({ username, password });
-      console.log(userToken);
+      await signIn({ username, password });
+      navigate("/");
     } catch (e) {
       console.log(e);
     }
