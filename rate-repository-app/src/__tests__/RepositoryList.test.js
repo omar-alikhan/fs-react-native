@@ -78,7 +78,7 @@ describe("RepositoryList", () => {
         forksCount: "69",
         stargazersCount: "1.8k",
         ratingAverage: "72",
-        reviewCount: "4",
+        reviewCount: "3",
       };
 
       Object.values(expectedItems).forEach(value => {

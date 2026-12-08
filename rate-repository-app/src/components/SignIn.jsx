@@ -48,19 +48,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const SignIn = () => {
-  const [signIn, { error, loading }] = useSignIn();
-  const navigate = useNavigate();
-
-  const onSubmit = async ({ username, password }) => {
-    try {
-      await signIn({ username, password });
-      navigate("/");
-    } catch (e) {
-      console.log(e);
-    }
-  };
-
+export const SignInContainer = ({ onSubmit, error, loading }) => {
   const formik = useFormik({
     initialValues,
     validationSchema,
@@ -108,10 +96,28 @@ const SignIn = () => {
         disabled={loading}
       >
         <Text style={styles.buttonText}>
-          {loading ? "Signing in..." : "Sign in"}
+          {loading ? "Signing in..." : "Sign In"}
         </Text>
       </Pressable>
     </View>
+  );
+};
+
+const SignIn = () => {
+  const [signIn, { error, loading }] = useSignIn();
+  const navigate = useNavigate();
+
+  const onSubmit = async ({ username, password }) => {
+    try {
+      await signIn({ username, password });
+      navigate("/");
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
+  return (
+    <SignInContainer onSubmit={onSubmit} error={error} loading={loading} />
   );
 };
 
