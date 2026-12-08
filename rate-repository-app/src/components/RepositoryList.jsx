@@ -15,11 +15,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const ItemSeparator = () => <View style={styles.separator} />;
-
-const RepositoryList = () => {
-  const { repositories, loading, error } = useRepositories();
-
+export const RepositoryListContainer = ({ repositories, loading, error }) => {
   if (loading) return <Text>Loading...</Text>;
   if (error) return <Text>{error.message}</Text>;
 
@@ -34,6 +30,20 @@ const RepositoryList = () => {
       renderItem={({ item }) => <RepositoryItem {...item}></RepositoryItem>}
       keyExtractor={item => item.id}
       styles={styles.container}
+    />
+  );
+};
+
+const ItemSeparator = () => <View style={styles.separator} />;
+
+const RepositoryList = () => {
+  const { repositories, loading, error } = useRepositories();
+
+  return (
+    <RepositoryListContainer
+      repositories={repositories}
+      loading={loading}
+      error={error}
     />
   );
 };
