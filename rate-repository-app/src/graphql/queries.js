@@ -1,23 +1,40 @@
 import { gql } from "@apollo/client";
 
+export const REPOSITORY_DETAILS = gql`
+  fragment RepositoryDetails on Repository {
+    id
+    fullName
+    description
+    language
+    forksCount
+    stargazersCount
+    ratingAverage
+    reviewCount
+    ownerAvatarUrl
+  }
+`;
+
 export const GET_REPOSITORIES = gql`
   query GetRepositories {
     repositories {
       edges {
         node {
-          id
-          fullName
-          description
-          language
-          forksCount
-          stargazersCount
-          ratingAverage
-          reviewCount
-          ownerAvatarUrl
+          ...RepositoryDetails
         }
       }
     }
   }
+  ${REPOSITORY_DETAILS}
+`;
+
+export const GET_REPOSITORY = gql`
+  query GetRepository($id: ID!) {
+    repository(id: $id) {
+      url
+      ...RepositoryDetails
+    }
+  }
+  ${REPOSITORY_DETAILS}
 `;
 
 export const GET_ME = gql`

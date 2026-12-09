@@ -1,4 +1,5 @@
-import { FlatList, View, StyleSheet, StatusBar } from "react-native";
+import { FlatList, View, StyleSheet, StatusBar, Pressable } from "react-native";
+import { useNavigate } from "react-router-native";
 import RepositoryItem from "./RepositoryItem";
 import theme from "../theme";
 import useRepositories from "../hooks/useRepositories";
@@ -15,7 +16,12 @@ const styles = StyleSheet.create({
   },
 });
 
-export const RepositoryListContainer = ({ repositories, loading, error }) => {
+export const RepositoryListContainer = ({
+  repositories,
+  loading,
+  error,
+  onRepositoryPress,
+}) => {
   if (loading) return <Text>Loading...</Text>;
   if (error) return <Text>{error.message}</Text>;
 
@@ -27,9 +33,12 @@ export const RepositoryListContainer = ({ repositories, loading, error }) => {
     <FlatList
       data={repositoryNodes}
       ItemSeparatorComponent={ItemSeparator}
-      renderItem={({ item }) => <RepositoryItem {...item}></RepositoryItem>}
+      renderItem={({ item }) => (
+        <Pressable onPress={() => onRepositoryPress(item.id)}>
+          <RepositoryItem {...item}></RepositoryItem>
+        </Pressable>
+      )}
       keyExtractor={item => item.id}
-      styles={styles.container}
     />
   );
 };
@@ -38,12 +47,17 @@ const ItemSeparator = () => <View style={styles.separator} />;
 
 const RepositoryList = () => {
   const { repositories, loading, error } = useRepositories();
+  const navigate = useNavigate();
+  const onRepositoryPress = itemId => {
+    navigate(`/repository/${itemId}`);
+  };
 
   return (
     <RepositoryListContainer
       repositories={repositories}
       loading={loading}
       error={error}
+      onRepositoryPress={onRepositoryPress}
     />
   );
 };

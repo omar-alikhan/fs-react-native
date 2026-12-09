@@ -28,9 +28,6 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     padding: 10,
   },
-  inputError: {
-    borderColor: "#d73a4a",
-  },
   button: {
     backgroundColor: theme.colors.primary,
     borderRadius: 5,
@@ -42,6 +39,9 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: "white",
     fontWeight: "bold",
+  },
+  inputError: {
+    borderColor: "#d73a4a",
   },
   errorText: {
     color: "#d73a4a",

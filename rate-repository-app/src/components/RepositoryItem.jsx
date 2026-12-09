@@ -1,10 +1,11 @@
-import { StyleSheet, View, Image } from "react-native";
+import { StyleSheet, View, Image, Pressable } from "react-native";
+import * as Linking from "expo-linking";
 import Text from "./Text";
 import theme from "../theme";
 
 const styles = StyleSheet.create({
   container: {
-    height: 160,
+    height: 200,
     flexDirection: "column",
     justifyContent: "space-around",
   },
@@ -40,9 +41,22 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     color: theme.colors.textSecondary,
   },
+  button: {
+    backgroundColor: theme.colors.primary,
+    borderRadius: 5,
+    padding: 15,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  buttonText: {
+    fontSize: 16,
+    color: "white",
+    fontWeight: "bold",
+  },
 });
 
 const RepositoryItem = ({
+  id,
   fullName,
   description,
   language,
@@ -51,6 +65,7 @@ const RepositoryItem = ({
   ratingAverage,
   reviewCount,
   ownerAvatarUrl,
+  url,
 }) => {
   const formatValue = value => {
     return value >= 1000 ? `${(value / 1000).toFixed(1)}k` : value;
@@ -114,6 +129,11 @@ const RepositoryItem = ({
           <Text style={styles.statText}>Rating</Text>
         </View>
       </View>
+      {url && (
+        <Pressable style={styles.button} onPress={() => Linking.openURL(url)}>
+          <Text style={styles.buttonText}>Open In GitHub</Text>
+        </Pressable>
+      )}
     </View>
   );
 };
