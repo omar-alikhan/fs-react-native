@@ -23,12 +23,16 @@ const styles = StyleSheet.create({
 const AppBar = () => {
   const { data } = useQuery(GET_ME);
   const signOut = useSignOut();
+  const isLoggedIn = !!data?.me;
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content} horizontal>
         <AppBarTab linkTo="/">Repositories</AppBarTab>
-        {data?.me ? (
-          <AppBarTab onPress={signOut}>Sign out</AppBarTab>
+        {isLoggedIn ? (
+          <>
+            <AppBarTab linkTo="/review">Create a review</AppBarTab>
+            <AppBarTab onPress={signOut}>Sign out</AppBarTab>
+          </>
         ) : (
           <AppBarTab linkTo="/signin">Sign In</AppBarTab>
         )}

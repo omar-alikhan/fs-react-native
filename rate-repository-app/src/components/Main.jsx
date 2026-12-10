@@ -4,6 +4,7 @@ import AppBar from "./AppBar";
 import SignIn from "./SignIn";
 import RepositoryList from "./RepositoryList";
 import Repository from "./Repository";
+import ReviewForm from "./ReviewForm";
 
 const styles = StyleSheet.create({
   container: {
@@ -18,6 +19,7 @@ const Main = () => {
       <Routes>
         <Route path="/" element={<RepositoryList />} />
         <Route path="/signin" element={<SignIn />} />
+        <Route path="/review" element={<ReviewForm />} />
         <Route path="/repository/:id" element={<Repository />} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
