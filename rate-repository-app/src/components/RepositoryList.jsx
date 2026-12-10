@@ -1,20 +1,9 @@
-import { FlatList, View, StyleSheet, StatusBar, Pressable } from "react-native";
+import { FlatList, Pressable } from "react-native";
 import { useNavigate } from "react-router-native";
-import RepositoryItem from "./RepositoryItem";
-import theme from "../theme";
 import useRepositories from "../hooks/useRepositories";
+import RepositoryItem from "./RepositoryItem";
+import ItemSeparator from "./ItemSeparator";
 import Text from "./Text";
-
-const styles = StyleSheet.create({
-  separator: {
-    height: 10,
-    backgroundColor: theme.colors.textSecondary,
-  },
-  container: {
-    flex: 1,
-    marginTop: StatusBar.currentHeight || 0,
-  },
-});
 
 export const RepositoryListContainer = ({
   repositories,
@@ -42,8 +31,6 @@ export const RepositoryListContainer = ({
     />
   );
 };
-
-const ItemSeparator = () => <View style={styles.separator} />;
 
 const RepositoryList = () => {
   const { repositories, loading, error } = useRepositories();

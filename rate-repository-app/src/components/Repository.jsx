@@ -1,18 +1,14 @@
-import { StyleSheet, View, Text } from "react-native";
+import { View, FlatList } from "react-native";
 import { useParams } from "react-router-native";
-import { GET_REPOSITORY } from "../graphql/queries";
 import { useQuery } from "@apollo/client/react";
+import { GET_REPOSITORY } from "../graphql/queries";
 import RepositoryItem from "./RepositoryItem";
-
-const styles = StyleSheet.create({
-  container: {
-    padding: 20,
-  },
-});
+import ReviewItem from "./ReviewItem";
+import ItemSeparator from "./ItemSeparator";
+import Text from "./Text";
 
 const Repository = () => {
   const { id } = useParams();
-  console.log(id);
   const { data, loading, error } = useQuery(GET_REPOSITORY, {
     variables: { id },
   });
@@ -21,9 +17,19 @@ const Repository = () => {
   if (error) return <Text>{error.message}</Text>;
 
   return (
-    <View style={styles.container}>
-      <RepositoryItem {...data.repository} />
-    </View>
+    <FlatList
+      data={data.repository.reviews.edges.map(edge => edge.node)}
+      renderItem={({ item }) => <ReviewItem review={item} />}
+      keyExtractor={({ id }) => id}
+      ItemSeparatorComponent={<ItemSeparator />}
+      contentContainerStyle={{ paddingVertical: 20 }}
+      ListHeaderComponent={
+        <View>
+          <RepositoryItem {...data.repository} />
+          <ItemSeparator />
+        </View>
+      }
+    />
   );
 };
 

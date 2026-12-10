@@ -5,9 +5,10 @@ import theme from "../theme";
 
 const styles = StyleSheet.create({
   container: {
-    height: 200,
+    height: 180,
     flexDirection: "column",
     justifyContent: "space-around",
+    paddingHorizontal: 10,
   },
   avatar: {
     width: 50,
@@ -47,6 +48,8 @@ const styles = StyleSheet.create({
     padding: 15,
     justifyContent: "center",
     alignItems: "center",
+    marginBottom: 10,
+    marginHorizontal: 20,
   },
   buttonText: {
     fontSize: 16,
