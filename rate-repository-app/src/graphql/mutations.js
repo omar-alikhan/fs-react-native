@@ -8,6 +8,16 @@ export const LOGIN_USER = gql`
   }
 `;
 
+export const CREATE_USER = gql`
+  mutation CreateUser($username: String!, $password: String!) {
+    createUser(user: { username: $username, password: $password }) {
+      username
+      id
+      createdAt
+    }
+  }
+`;
+
 export const CREATE_REVIEW = gql`
   mutation CreateReview(
     $ownerName: String!

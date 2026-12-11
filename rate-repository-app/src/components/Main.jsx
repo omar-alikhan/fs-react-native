@@ -2,6 +2,7 @@ import { Route, Routes, Navigate } from "react-router-native";
 import { StyleSheet, View } from "react-native";
 import AppBar from "./AppBar";
 import SignIn from "./SignIn";
+import SignUp from "./SignUp";
 import RepositoryList from "./RepositoryList";
 import Repository from "./Repository";
 import ReviewForm from "./ReviewForm";
@@ -19,6 +20,7 @@ const Main = () => {
       <Routes>
         <Route path="/" element={<RepositoryList />} />
         <Route path="/signin" element={<SignIn />} />
+        <Route path="/signup" element={<SignUp />} />
         <Route path="/review" element={<ReviewForm />} />
         <Route path="/repository/:id" element={<Repository />} />
         <Route path="*" element={<Navigate to="/" />} />
