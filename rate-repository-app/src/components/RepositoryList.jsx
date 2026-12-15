@@ -1,15 +1,34 @@
 import { FlatList, Pressable } from "react-native";
 import { useNavigate } from "react-router-native";
+import { useState } from "react";
 import useRepositories from "../hooks/useRepositories";
 import RepositoryItem from "./RepositoryItem";
 import ItemSeparator from "./ItemSeparator";
 import Text from "./Text";
+import RepositorySortMenu from "./RepositorySortMenu";
+
+const orderOptions = {
+  latest: {
+    orderBy: "CREATED_AT",
+    orderDirection: "DESC",
+  },
+  highest: {
+    orderBy: "RATING_AVERAGE",
+    orderDirection: "DESC",
+  },
+  lowest: {
+    orderBy: "RATING_AVERAGE",
+    orderDirection: "ASC",
+  },
+};
 
 export const RepositoryListContainer = ({
   repositories,
   loading,
   error,
   onRepositoryPress,
+  orderValue,
+  onOrderValueChange,
 }) => {
   if (loading) return <Text>Loading...</Text>;
   if (error) return <Text>{error.message}</Text>;
@@ -28,12 +47,23 @@ export const RepositoryListContainer = ({
         </Pressable>
       )}
       keyExtractor={item => item.id}
+      ListHeaderComponent={
+        <RepositorySortMenu
+          selectedValue={orderValue}
+          onValueChange={onOrderValueChange}
+        />
+      }
+      ListHeaderComponentStyle={{ padding: 10, backgroundColor: "lightgray" }}
     />
   );
 };
 
 const RepositoryList = () => {
-  const { repositories, loading, error } = useRepositories();
+  const [selectedOrder, setSelectedOrder] = useState("latest");
+  const { repositories, loading, error } = useRepositories(
+    orderOptions[selectedOrder],
+  );
+
   const navigate = useNavigate();
   const onRepositoryPress = itemId => {
     navigate(`/repository/${itemId}`);
@@ -45,6 +75,8 @@ const RepositoryList = () => {
       loading={loading}
       error={error}
       onRepositoryPress={onRepositoryPress}
+      orderValue={selectedOrder}
+      onOrderValueChange={setSelectedOrder}
     />
   );
 };
