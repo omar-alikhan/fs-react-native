@@ -1,5 +1,8 @@
 import { FlatList, Pressable } from "react-native";
+import { Searchbar } from "react-native-paper";
 import { useNavigate } from "react-router-native";
+
+import { useDebounce } from "use-debounce";
 import { useState } from "react";
 import useRepositories from "../hooks/useRepositories";
 import RepositoryItem from "./RepositoryItem";
@@ -29,6 +32,8 @@ export const RepositoryListContainer = ({
   onRepositoryPress,
   orderValue,
   onOrderValueChange,
+  searchQueryValue,
+  onSearchQueryValueChange,
 }) => {
   if (loading) return <Text>Loading...</Text>;
   if (error) return <Text>{error.message}</Text>;
@@ -48,10 +53,18 @@ export const RepositoryListContainer = ({
       )}
       keyExtractor={item => item.id}
       ListHeaderComponent={
-        <RepositorySortMenu
-          selectedValue={orderValue}
-          onValueChange={onOrderValueChange}
-        />
+        <>
+          <Searchbar
+            placeholder="Search"
+            onChangeText={onSearchQueryValueChange}
+            value={searchQueryValue}
+            style={{ marginBottom: 10 }}
+          />
+          <RepositorySortMenu
+            selectedValue={orderValue}
+            onValueChange={onOrderValueChange}
+          />
+        </>
       }
       ListHeaderComponentStyle={{ padding: 10, backgroundColor: "lightgray" }}
     />
@@ -60,8 +73,11 @@ export const RepositoryListContainer = ({
 
 const RepositoryList = () => {
   const [selectedOrder, setSelectedOrder] = useState("latest");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchValue] = useDebounce(searchQuery, 1000);
   const { repositories, loading, error } = useRepositories(
     orderOptions[selectedOrder],
+    searchValue,
   );
 
   const navigate = useNavigate();
@@ -77,6 +93,8 @@ const RepositoryList = () => {
       onRepositoryPress={onRepositoryPress}
       orderValue={selectedOrder}
       onOrderValueChange={setSelectedOrder}
+      searchQueryValue={searchQuery}
+      onSearchQueryValueChange={setSearchQuery}
     />
   );
 };

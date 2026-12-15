@@ -1,14 +1,15 @@
 import { useQuery } from "@apollo/client/react";
 import { GET_REPOSITORIES } from "../graphql/queries";
 
-const useRepositories = ({
-  orderBy = "CREATED_AT",
-  orderDirection = "ASC",
-} = {}) => {
+const useRepositories = (
+  { orderBy = "CREATED_AT", orderDirection = "ASC" },
+  searchQuery = {},
+) => {
   const { data, error, loading } = useQuery(GET_REPOSITORIES, {
     variables: {
       orderBy,
       orderDirection,
+      searchQuery,
     },
     fetchPolicy: "cache-and-network",
   });

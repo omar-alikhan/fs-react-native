@@ -18,8 +18,13 @@ export const GET_REPOSITORIES = gql`
   query GetRepositories(
     $orderDirection: OrderDirection
     $orderBy: AllRepositoriesOrderBy
+    $searchQuery: String
   ) {
-    repositories(orderDirection: $orderDirection, orderBy: $orderBy) {
+    repositories(
+      orderDirection: $orderDirection
+      orderBy: $orderBy
+      searchKeyword: $searchQuery
+    ) {
       edges {
         node {
           ...RepositoryDetails
