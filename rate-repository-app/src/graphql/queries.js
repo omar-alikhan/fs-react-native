@@ -59,11 +59,24 @@ export const GET_REPOSITORY = gql`
   ${REPOSITORY_DETAILS}
 `;
 
-export const GET_ME = gql`
-  query GetMe {
+export const GET_CURRENT_USER = gql`
+  query GetCurrentUser($includeReviews: Boolean = false) {
     me {
       id
       username
+      reviews @include(if: $includeReviews) {
+        edges {
+          node {
+            id
+            repository {
+              fullName
+            }
+            rating
+            text
+            createdAt
+          }
+        }
+      }
     }
   }
 `;

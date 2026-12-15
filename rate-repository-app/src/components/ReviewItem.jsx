@@ -38,7 +38,7 @@ const formatDateForDisplay = dateString => {
   return dateFormatter.format(new Date(dateString));
 };
 
-const ReviewItem = ({ review }) => {
+const ReviewItem = ({ review, showRepositoryName = false }) => {
   return (
     <View style={styles.reviewContainer}>
       <View style={styles.ratingContainer}>
@@ -48,7 +48,9 @@ const ReviewItem = ({ review }) => {
       </View>
       <View style={styles.textContainer}>
         <Text fontWeight="bold" style={{ marginBottom: 2 }}>
-          {review.user.username}
+          {showRepositoryName
+            ? review.repository.fullName
+            : review.user.username}
         </Text>
         <Text style={{ marginBottom: 5 }}>
           {formatDateForDisplay(review.createdAt)}

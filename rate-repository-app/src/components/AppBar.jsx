@@ -2,9 +2,8 @@ import { View, StyleSheet, ScrollView } from "react-native";
 import Constants from "expo-constants";
 import theme from "../theme";
 import AppBarTab from "./AppBarTab";
-import { useQuery } from "@apollo/client/react";
-import { GET_ME } from "../graphql/queries";
 import useSignOut from "../hooks/useSignOut";
+import useCurrentUser from "../hooks/useCurrentUser";
 
 const styles = StyleSheet.create({
   container: {
@@ -21,15 +20,16 @@ const styles = StyleSheet.create({
 });
 
 const AppBar = () => {
-  const { data } = useQuery(GET_ME);
+  const { currentUser } = useCurrentUser();
   const signOut = useSignOut();
-  const isLoggedIn = !!data?.me;
+  const isLoggedIn = !!currentUser;
   return (
     <View style={styles.container}>
       <ScrollView contentContainerStyle={styles.content} horizontal>
         <AppBarTab linkTo="/">Repositories</AppBarTab>
         {isLoggedIn ? (
           <>
+            <AppBarTab linkTo="/my-reviews">My reviews</AppBarTab>
             <AppBarTab linkTo="/review">Create a review</AppBarTab>
             <AppBarTab onPress={signOut}>Sign out</AppBarTab>
           </>
