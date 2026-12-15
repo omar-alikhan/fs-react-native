@@ -74,7 +74,7 @@ export const RepositoryListContainer = ({
 const RepositoryList = () => {
   const [selectedOrder, setSelectedOrder] = useState("latest");
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchValue] = useDebounce(searchQuery, 1000);
+  const [searchValue] = useDebounce(searchQuery, 500);
   const { repositories, loading, error } = useRepositories(
     orderOptions[selectedOrder],
     searchValue,
