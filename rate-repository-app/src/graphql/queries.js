@@ -11,6 +11,7 @@ export const REPOSITORY_DETAILS = gql`
     ratingAverage
     reviewCount
     ownerAvatarUrl
+    createdAt
   }
 `;
 
@@ -19,16 +20,27 @@ export const GET_REPOSITORIES = gql`
     $orderDirection: OrderDirection
     $orderBy: AllRepositoriesOrderBy
     $searchQuery: String
+    $first: Int
+    $after: String
   ) {
     repositories(
       orderDirection: $orderDirection
       orderBy: $orderBy
       searchKeyword: $searchQuery
+      first: $first
+      after: $after
     ) {
+      totalCount
       edges {
         node {
           ...RepositoryDetails
         }
+        cursor
+      }
+      pageInfo {
+        endCursor
+        startCursor
+        hasNextPage
       }
     }
   }

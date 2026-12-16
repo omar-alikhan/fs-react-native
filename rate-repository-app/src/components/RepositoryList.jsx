@@ -29,13 +29,13 @@ export const RepositoryListContainer = ({
   repositories,
   loading,
   error,
+  onEndReached,
   onRepositoryPress,
   orderValue,
   onOrderValueChange,
   searchQueryValue,
   onSearchQueryValueChange,
 }) => {
-  if (loading) return <Text>Loading...</Text>;
   if (error) return <Text>{error.message}</Text>;
 
   const repositoryNodes = repositories
@@ -67,6 +67,8 @@ export const RepositoryListContainer = ({
         </>
       }
       ListHeaderComponentStyle={{ padding: 10, backgroundColor: "lightgray" }}
+      onEndReached={onEndReached}
+      onEndReachedThreshold={0.5}
     />
   );
 };
@@ -75,10 +77,11 @@ const RepositoryList = () => {
   const [selectedOrder, setSelectedOrder] = useState("latest");
   const [searchQuery, setSearchQuery] = useState("");
   const [searchValue] = useDebounce(searchQuery, 500);
-  const { repositories, loading, error } = useRepositories(
-    orderOptions[selectedOrder],
-    searchValue,
-  );
+  const { repositories, loading, error, fetchMore } = useRepositories({
+    first: 4,
+    ...orderOptions[selectedOrder],
+    searchQuery: searchValue,
+  });
 
   const navigate = useNavigate();
   const onRepositoryPress = itemId => {
@@ -95,6 +98,7 @@ const RepositoryList = () => {
       onOrderValueChange={setSelectedOrder}
       searchQueryValue={searchQuery}
       onSearchQueryValueChange={setSearchQuery}
+      onEndReached={fetchMore}
     />
   );
 };
