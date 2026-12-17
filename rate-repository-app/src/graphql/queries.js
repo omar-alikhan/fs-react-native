@@ -11,7 +11,6 @@ export const REPOSITORY_DETAILS = gql`
     ratingAverage
     reviewCount
     ownerAvatarUrl
-    createdAt
   }
 `;
 
@@ -48,11 +47,12 @@ export const GET_REPOSITORIES = gql`
 `;
 
 export const GET_REPOSITORY = gql`
-  query GetRepository($id: ID!) {
+  query GetRepository($id: ID!, $first: Int, $after: String) {
     repository(id: $id) {
       url
       ...RepositoryDetails
-      reviews {
+      reviews(first: $first, after: $after) {
+        totalCount
         edges {
           node {
             id
@@ -64,6 +64,12 @@ export const GET_REPOSITORY = gql`
               username
             }
           }
+          cursor
+        }
+        pageInfo {
+          startCursor
+          endCursor
+          hasNextPage
         }
       }
     }
